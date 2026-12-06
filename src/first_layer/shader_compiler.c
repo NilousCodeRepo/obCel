@@ -12,8 +12,6 @@ char** buff_accumulate(const char*);
 const char *get_filename_ext(const char*);
 char* file_reader(char*);
 
-void vertex_data(void);
-
 #define BUFF_SIZE 1024*4
 #define SHADER_COUNT 256
 
@@ -28,7 +26,7 @@ u32 shader_compile(char** buff)
 
     //here count is as big as the number of shaders
     //isn't a bug since i am increasing the number of possible elements in an array at runtime?
-    //it's a Variable Lenght Array, works since C99, but i don't like it
+    //it's a Variable Lenght Array, works since C99, but i don't like it, so i will use SHADER_COUNT
     u32 shaders[SHADER_COUNT];
 
     for(i8 i = 0; i < COUNT; ++i)
@@ -108,32 +106,6 @@ u32 fragment_compile(const char* fragment_file)
     }
 
     return(fragment_shader);
-}
-
-void vertex_data(void)
-{
-    const f32 VERTX_DATA[] = {
-        // positions        
-        0.5f, -0.5f, 0.0f,  // bottom right
-        -0.5f, -0.5f, 0.0f, // bottom left
-        0.0f,  0.5f, 0.0f,  // top 
-    };
-
-    u32 VBO, VAO;
-    glGenVertexArrays(1, &VAO);
-    glGenBuffers(1, &VBO);
-    // bind the Vertex Array Object first, then bind and set vertex buffer(s), and then configure vertex attributes(s).
-    glBindVertexArray(VAO);
-
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(VERTX_DATA), VERTX_DATA, GL_STATIC_DRAW);
-
-    // position attribute
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(f32), (void*)0);
-    glEnableVertexAttribArray(0);
-    // color attribute
-    //glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(f32), (void*)(3 * sizeof(f32)));
-    //glEnableVertexAttribArray(1);
 }
 
 const char *get_filename_ext(const char *filename) {

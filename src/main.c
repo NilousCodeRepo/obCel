@@ -3,6 +3,9 @@
 #include "includes/core.h"
 #include "includes/first_layer/background.h"
 #include "includes/first_layer/shader_compiler.h"
+#include "includes/first_layer/mesh_builder.h"
+
+// COMPUTA DRAW TRIANGLE NOW!!!
 
 //for platorm specific things look into platform.h
 int main(void)
@@ -19,17 +22,18 @@ int main(void)
     {
         if(glfwGetKey(window, GLFW_KEY_ESCAPE)) glfwSetWindowShouldClose(window, true);
         set_background(r,g,b,alpha);
-
-        vertex_data();
+        
+        //this is just a place holder
+        gen_mesh();
         glUseProgram(program);
         glDrawArrays(GL_TRIANGLES, 0, 3);
 
-        glfwSwapBuffers(window);
+        glfwSwapBuffers(window);//needed to update image without tearing(more or less)
         glfwPollEvents();//needed to quit
     }
 
     glfwTerminate();
 
-    printf(BASH_GREEN("SUCCESS")": window closed successfully\n");
+    printf(BASH_GREEN("SUCCESS")": WINDOW closed successfully\n");
     exit(EXIT_SUCCESS);
 }

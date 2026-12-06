@@ -9,5 +9,3 @@ char** buff_accumulate(const char*);
 
 const char *get_filename_ext(const char*);
 char* file_reader(char*);
-
-void vertex_data(void);
