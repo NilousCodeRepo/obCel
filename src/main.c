@@ -26,6 +26,7 @@ int main(void)
         //this is just a place holder
         gen_mesh();
         glUseProgram(program);
+
         glDrawArrays(GL_TRIANGLES, 0, 3);
 
         glfwSwapBuffers(window);//needed to update image without tearing(more or less)

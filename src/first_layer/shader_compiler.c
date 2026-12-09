@@ -20,6 +20,56 @@ char* file_reader(char*);
 static u16 TEXT_SIZE = 0;
 static i8 COUNT = 0;
 
+char** buff_accumulate(const char* path)
+{
+    DIR* dir;
+    struct dirent* entry;
+    char** buff = (char**)malloc(BUFF_SIZE);
+    
+    if((dir = opendir(path)) == NULL)
+    {
+        printf(BASH_RED("ERROR")": Could not open folder\n");
+        //return(1);
+    }
+
+    char p[BUFF_SIZE];
+    char ext[8];
+
+    //TODO(nilou): the loop kind of works, but in the man of dirent is a "maybe" the fact that it
+    //             can read the subsequen file(that after fs for example) try to use a simpler method 
+    //             this loop is making me mad...
+    while((entry = readdir(dir)) != NULL)
+    {
+        //serve a saltare l'attuale cartella, sennò ricorsione infinita ed errore
+        if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0)
+            continue;
+
+        //sto creando la stringa che equivale al path
+        snprintf(p, sizeof(p), "%s/%s", path, entry->d_name);
+        
+        //TODO(nilou): use debugger here
+        //if(entry->d_type == DT_DIR)
+        {
+            snprintf(ext, sizeof(ext), "%s", get_filename_ext(entry->d_name));
+
+            if(strcmp(ext, "fs") == 0)
+            {
+                buff[COUNT] = file_reader(p);
+                COUNT++;
+            }
+            if(strcmp(ext, "vs") == 0)
+            {
+                buff[COUNT] = file_reader(p);
+                COUNT++;
+            }
+        }
+        // COMPUTA... COMPUTA MAKE THE SHADERS...COMPUTA!!
+        // bugs = no; shaders = yes; efficiency = max(); 
+    }
+
+    closedir(dir);
+    return(buff);
+}
 u32 shader_compile(char** buff)
 {
     u32 prog_ID = glCreateProgram();
@@ -135,53 +185,3 @@ char* file_reader(char* file)
     return(buffer);
 }
 
-char** buff_accumulate(const char* path)
-{
-    DIR* dir;
-    struct dirent* entry;
-    char** buff = (char**)malloc(BUFF_SIZE);
-    
-    if((dir = opendir(path)) == NULL)
-    {
-        printf(BASH_RED("ERROR")": Could not open folder\n");
-        //return(1);
-    }
-
-    char p[BUFF_SIZE];
-    char ext[8];
-
-    //TODO(nilou): the loop kind of works, but in the man of dirent is a "maybe" the fact that it
-    //             can read the subsequen file(that after fs for example) try to use a simpler method 
-    //             this loop is making me mad...
-    while((entry = readdir(dir)) != NULL)
-    {
-        //serve a saltare l'attuale cartella, sennò ricorsione infinita ed errore
-        if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0)
-            continue;
-
-        //sto creando la stringa che equivale al path
-        snprintf(p, sizeof(p), "%s/%s", path, entry->d_name);
-        
-        //TODO(nilou): use debugger here
-        //if(entry->d_type == DT_DIR)
-        {
-            snprintf(ext, sizeof(ext), "%s", get_filename_ext(entry->d_name));
-
-            if(strcmp(ext, "fs") == 0)
-            {
-                buff[COUNT] = file_reader(p);
-                COUNT++;
-            }
-            if(strcmp(ext, "vs") == 0)
-            {
-                buff[COUNT] = file_reader(p);
-                COUNT++;
-            }
-        }
-        // COMPUTA... COMPUTA MAKE THE SHADERS...COMPUTA!!
-        // bugs = no; shaders = yes; efficiency = max(); 
-    }
-
-    closedir(dir);
-    return(buff);
-}
